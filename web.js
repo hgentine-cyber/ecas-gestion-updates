@@ -15,10 +15,22 @@
     instalar() {},
     compartir(t) { const copia = () => navigator.clipboard && navigator.clipboard.writeText(t).catch(() => {}); if (navigator.share) navigator.share({ text: t }).catch(e => { if (e.name !== 'AbortError') copia(); }); else copia(); }
   };
+  /* En iPhone el toque de un botón se pierde si el dedo se corre apenas o si la pantalla cambia justo. Se toma al levantar el dedo, y se descarta el que manda Safari después. */
+  let bt = null, sobra = false; const suelta = () => { if (bt) bt[0].classList.remove('hundido'); bt = null; };
+  document.addEventListener('pointerdown', e => { suelta(); sobra = false; const b = e.pointerType === 'touch' && e.isPrimary && e.target.closest && e.target.closest('button'); if (b && !b.disabled) { bt = [b, e.clientX, e.clientY]; b.classList.add('hundido'); } });
+  document.addEventListener('pointercancel', suelta);
+  document.addEventListener('pointerup', e => { const t = bt; suelta(); if (!t || !t[0].isConnected || Math.hypot(e.clientX - t[1], e.clientY - t[2]) > 22) return; sobra = true; t[0].click(); });
+  document.addEventListener('click', e => { if (e.isTrusted && sobra) { sobra = false; e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+  /* Al cerrar el teclado o girar, el iPhone puede dejar la página corrida y los toques caen arriba o abajo del botón. Se la vuelve a su lugar. */
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), H = document.documentElement, vv = window.visualViewport, escribe = () => /^(INPUT|TEXTAREA)$/.test((document.activeElement || {}).tagName || '');
+  const corrida = () => scrollX || scrollY || H.scrollTop || document.body.scrollTop || (vv && vv.scale < 1.02 && (Math.abs(vv.offsetTop) > 1 || Math.abs(vv.offsetLeft) > 1)); let ocupada = false;
+  const acomodar = fuerza => { if (ocupada || escribe() || (!fuerza && !corrida())) return; ocupada = true; H.style.overflow = 'auto'; H.style.height = 'calc(100% + 40px)'; scrollTo(0, 2); requestAnimationFrame(() => { scrollTo(0, 0); H.scrollTop = document.body.scrollTop = 0; requestAnimationFrame(() => { H.style.overflow = H.style.height = ''; scrollTo(0, 0); ocupada = false; window.dispatchEvent(new Event('resize')); }); }); };
+  if (ios) { document.addEventListener('focusout', () => [60, 350, 800].forEach((t, i) => setTimeout(() => acomodar(i > 0), t))); addEventListener('orientationchange', () => [350, 900].forEach(t => setTimeout(() => acomodar(true), t))); addEventListener('scroll', () => acomodar()); addEventListener('pageshow', () => setTimeout(() => acomodar(), 300));
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(() => acomodar(), 300); }); if (vv) for (const e of ['resize', 'scroll']) vv.addEventListener(e, () => setTimeout(() => acomodar(), 200)); }
   for (const e of ['gesturestart', 'dblclick']) document.addEventListener(e, x => x.preventDefault(), { passive: false });
 
   /* En iPhone, la app agregada a inicio guarda su avance aparte del de Safari: por eso conviene instalarla antes de empezar. */
-  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), instalada = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches;
+  const instalada = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches;
   let ya = false; try { ya = localStorage.getItem('brotal.sininstalar') === '1'; } catch (e) { /* sin memoria */ }
   if (ios && !instalada && !ya) {
     const ua = navigator.userAgent, d = document.createElement('div'); d.id = 'instalar'; const otro = /CriOS|FxiOS|EdgiOS|OPiOS|GSA|FBAN|FBAV|Instagram|WhatsApp|Line\//.test(ua) || !/Safari\//.test(ua), nuevo = +(ua.match(/Version\/(\d+)/) || [])[1] >= 26;

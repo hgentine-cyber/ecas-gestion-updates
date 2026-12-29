@@ -1,10 +1,13 @@
 :root{--sa:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
-html,body{position:fixed;inset:0;width:100%;-webkit-touch-callout:none}
+html,body{-webkit-touch-callout:none}body{position:relative;width:100%}
+/* Nada de position:fixed: después del teclado, el iPhone dibuja esas capas corridas de donde toma el toque. */
+canvas.full,.capa,#modal,#hoja,#carga{position:absolute}
 .capa{padding:var(--sa) var(--sr) var(--sb) var(--sl)}
 #modal{padding:calc(12px + var(--sa)) calc(12px + var(--sr)) calc(12px + var(--sb)) calc(12px + var(--sl))}
 #hoja{padding-top:var(--sa)}#hCuerpo{padding-bottom:calc(28px + var(--sb));-webkit-overflow-scrolling:touch}
-#instalar{position:fixed;inset:0;z-index:9;background:var(--tinta);overflow-y:auto;touch-action:pan-y;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:14px;padding:calc(20px + var(--sa)) 22px calc(20px + var(--sb));text-align:center}
+#instalar{position:absolute;inset:0;z-index:9;background:var(--tinta);overflow-y:auto;touch-action:pan-y;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:14px;padding:calc(20px + var(--sa)) 22px calc(20px + var(--sb));text-align:center}
 #instalar img{border-radius:22px}#instalar h1{font-size:34px;line-height:1}#instalar p{font-weight:500;font-size:16px;line-height:1.3;max-width:330px}
 #instalar ol{list-style:none;padding:0;width:100%;max-width:340px;display:grid;gap:12px;counter-reset:p}#instalar li{counter-increment:p;display:grid;grid-template-columns:30px 1fr;gap:10px;font-size:18px;font-weight:500;line-height:1.35;text-align:left}#instalar li::before{content:counter(p);color:var(--sol);font-size:26px;font-weight:800;line-height:1}#instalar b{font-weight:800}
 #instalar svg{width:22px;height:22px;color:#8FC7FF;vertical-align:-5px}#instalar button{min-height:48px;padding:0 22px;font-size:17px}#instalar .sin{text-decoration:underline}#instalar .copia{background:var(--sol);color:var(--tinta);border-radius:24px;font-size:19px}
 .flecha{animation:baja 1.1s ease-in-out infinite alternate}#instalar .flecha svg{width:34px;height:34px;color:var(--sol)}@keyframes baja{to{transform:translateY(9px)}}@media(prefers-reduced-motion:reduce){.flecha{animation:none}}
+button{touch-action:manipulation}button.hundido{filter:brightness(.86);transform:scale(.97)}
