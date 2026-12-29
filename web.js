@@ -13,6 +13,7 @@
     listo() { reg.then(r => { mirar(r); if (r) r.update().catch(() => {}); }); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); },
     aplicar() { if (!espera) return location.reload(); aplicando = true; espera.postMessage('ya'); setTimeout(() => location.reload(), 4000); },
     instalar() {},
+    abrir(u) { window.open(u, '_blank', 'noopener'); },
     compartir(t) { const copia = () => navigator.clipboard && navigator.clipboard.writeText(t).catch(() => {}); if (navigator.share) navigator.share({ text: t }).catch(e => { if (e.name !== 'AbortError') copia(); }); else copia(); }
   };
   /* En iPhone el toque de un botón se pierde si el dedo se corre apenas o si la pantalla cambia justo. Se toma al levantar el dedo, y se descarta el que manda Safari después. */
