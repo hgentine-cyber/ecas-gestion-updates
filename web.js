@@ -31,6 +31,7 @@
 
   /* En iPhone, la app agregada a inicio guarda su avance aparte del de Safari: por eso conviene instalarla antes de empezar. */
   const instalada = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches;
+  if (window.MUDADO && !instalada) { location.replace(window.MUDADO); return; } // desde el navegador se pasa solo, y el avance es el mismo
   let ya = false; try { ya = localStorage.getItem('brotal.sininstalar') === '1'; } catch (e) { /* sin memoria */ }
   if (ios && !instalada && !ya) {
     const ua = navigator.userAgent, d = document.createElement('div'); d.id = 'instalar'; const otro = /CriOS|FxiOS|EdgiOS|OPiOS|GSA|FBAN|FBAV|Instagram|WhatsApp|Line\//.test(ua) || !/Safari\//.test(ua), nuevo = +(ua.match(/Version\/(\d+)/) || [])[1] >= 26;
