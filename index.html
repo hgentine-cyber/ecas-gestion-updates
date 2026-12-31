@@ -103,6 +103,10 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #menu{flex-direction:row;align-items:center}#menu .t{flex:1;align-self:flex-start}#menu .b{width:400px;flex:none;max-height:100%;overflow-y:auto;touch-action:pan-y;padding:12px 16px}}
 @media(max-width:350px){#menu .s{font-size:14.500px;padding:3px 4px}.solapas .bot{font-size:15px;padding:3px 4px}#panel .fila{gap:5px}#panel .bot{font-size:13.500px;padding:3px 2px}.rasgos{gap:4px}.rasgos span{padding:3px 3px 2px;column-gap:3px}.rasgos svg{width:14px;height:14px}.rasgos b{font-size:14px}.rasgos small{font-size:10px}.gota small{display:none}#evo{font-size:13.500px!important;padding:0 4px}.planta img{width:66px;height:66px}.codigo{font-size:40px;letter-spacing:3px}#menu h1{font-size:68px!important}}
 @media(max-height:640px){#menu h1{font-size:60px!important}#menu .t{padding-top:10px!important}}
+.cara{display:block;border-radius:50%;flex:none}#bYo{pointer-events:auto;display:inline-flex;align-items:center;gap:8px;min-height:48px;max-width:100%;background:var(--tinta);border-radius:24px;padding:4px 18px 4px 5px;font-size:18px;margin-top:8px}#bYo .cara{width:40px;height:40px}
+#caras{display:flex;justify-content:space-between;gap:8px;padding:6px 12px 0;pointer-events:none}#caras div{display:flex;gap:4px;min-width:0}#caras .ellos{justify-content:flex-end}#caras button{pointer-events:auto;display:flex;align-items:center;gap:6px;min-width:0;height:36px;background:var(--tinta);border-radius:18px;padding:2px;font-size:15px}#caras .cara{width:32px;height:32px;box-shadow:0 0 0 2px var(--t)}#caras b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:10px;color:var(--t)}
+.yo:not(.puesto){display:flex;align-items:center;gap:16px;background:var(--papel);color:var(--tinta);border-radius:26px;padding:12px 18px 12px 12px;font-size:28px;line-height:1.05}.yo:not(.puesto) .cara{width:104px;height:104px}.yo b{min-width:0;overflow-wrap:anywhere}.elige{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.elige button{padding:4px;border-radius:50%;border:4px solid transparent}.elige .cara{width:100%;height:auto}.elige [aria-pressed=true]{border-color:var(--sol)}
+.mia{display:flex;align-items:center;justify-content:center;gap:10px}.mia .cara{width:38px;height:38px}.puesto{gap:7px}.puesto .cara{width:30px;height:30px}.puesto span{min-width:0}
 #carga{position:fixed;inset:0;background:var(--tinta);display:grid;place-items:center;font-size:24px;z-index:9;text-align:center;padding:30px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
@@ -110,7 +114,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 </head>
 <body>
 <canvas id="lienzo" class="full"></canvas><canvas id="rotulos" class="full"></canvas>
-<main id="menu" class="capa" hidden><div class="t"><h1>Zarvia</h1></div><div class="b" id="abajo">
+<main id="menu" class="capa" hidden><div class="t"><h1>Zarvia</h1><button id="bYo"></button></div><div class="b" id="abajo">
   <div class="sel"><button id="ant" aria-label="Planeta anterior"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><button id="tarjeta"><b id="pNom"></b><i id="pEst"></i><span id="pFra"></span></button><button id="sig" aria-label="Planeta siguiente"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button></div>
   <button class="j" id="jugar"></button><button class="s" id="seguir">Seguir la batalla guardada</button>
   <button class="s" id="bPase"></button>
@@ -119,6 +123,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <main id="juego" class="capa" hidden><div><div id="arriba">
   <div class="gota" aria-label="Savia"><svg viewBox="0 0 24 28"><path d="M12 1c5 8 10 12 10 17a10 10 0 0 1-20 0C2 13 7 9 12 1z" fill="#FFC83D"/><path d="M7 18a5 5 0 0 0 4 5" stroke="#FFF2A8" stroke-width="2.500" fill="none" stroke-linecap="round"/></svg><span id="sav">0</span><small id="ren"></small></div>
   <button id="evo"><i></i><span id="evoT"></span></button><button class="red" id="vel" aria-label="Velocidad">x1</button><button class="red" id="pau" aria-label="Pausa"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="5" height="16" rx="2.500"/><rect x="14" y="4" width="5" height="16" rx="2.500"/></svg></button></div>
+  <div id="caras"></div>
   <div style="display:flex;justify-content:center"><div id="metaHud" hidden><i></i><span></span></div></div>
   <div style="display:flex;justify-content:center"><button id="aviso" aria-live="polite"></button></div><div style="display:flex;justify-content:center"><p id="estadoRed" hidden></p></div></div>
   <div id="pie"><div id="barra"><button id="mini" aria-label="Mapa del planeta"><canvas></canvas></button><div id="voces" hidden></div><button id="voz" class="red" aria-label="Avisar a mi equipo" hidden><svg viewBox="0 0 24 24"><path d="M3 10v4h4l7 5V5L7 10z"/><path d="M17 8.500a5 5 0 0 1 0 7M19.500 6a9 9 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg></button></div><section id="panel"></section></div></main>
