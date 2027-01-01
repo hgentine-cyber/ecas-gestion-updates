@@ -150,19 +150,25 @@ button.carta,.duo button,button.cria{--lado:#A9C590;--luz:#fff;--alto:3px;backgr
 #menu .b{gap:10px}#menu .fila{gap:8px}#menu .j{min-height:56px;height:56px;font-size:25px;border-radius:22px;--alto:5px}#bExp{width:56px;height:56px;border-radius:22px;--alto:5px}#bExp .cran{width:28px;height:28px}
 #menu .s{min-height:42px;font-size:15px;border-radius:18px}#ant,#sig{width:46px;height:46px;border-radius:18px}#ant svg,#sig svg{width:20px;height:20px}#tarjeta{padding:7px 12px;border-radius:20px}.sel b{font-size:22px}.sel span{font-size:14px}
 #menu .s.li{min-height:40px;font-size:13.500px}
-@media(min-height:700px) and (min-width:350px){#bMapa,#bPlantas,#bMejoras,#bDia,#bIA,#bDos{min-height:44px}}
-@media(max-width:349px){#menu .b{gap:9px}#menu .s{font-size:13.500px}#menu .fila .punto{width:14px;height:14px;top:-6px;right:0}#panel .bot{font-size:13px}#evo{font-size:13px!important}.gota{font-size:18px}}
+.cuatro{grid-auto-flow:row!important;grid-template-columns:auto auto auto auto}#menu .cuatro .s{white-space:nowrap;min-height:46px;padding:3px 7px}
+#menu .fj .j.chico{flex:0 0 84px;font-size:16px;line-height:1.05;background:#17494A;color:var(--papel);--lado:#061F20;--luz:#ffffff2b;padding:2px 4px}#menu #seguir:not(.chico){font-size:21px;line-height:1}#menu .j[hidden]{display:none}
+#menu #bPase{height:38px;min-height:38px}#menu #bPase img{max-height:34px}
+#bAjustes{position:absolute;top:calc(var(--st,0px) + 12px);right:14px;width:46px;height:46px;border-radius:18px;background:#17494A;color:var(--papel);display:grid;place-items:center;--alto:4px;box-shadow:0 4px 0 #061F20,inset 0 2px 0 #ffffff2b}#bAjustes svg{width:25px;height:25px;fill:currentColor}#bAjustes:active{transform:translateY(3px);box-shadow:0 1px 0 #061F20,inset 0 2px 0 #ffffff2b}
+@media(max-width:375px){#menu h1{font-size:74px}}@media(max-width:349px){#menu h1{font-size:62px}}#tarjeta .vm{font-size:13px;font-weight:700;color:#FFD86B;margin-top:3px}
+@media(min-aspect-ratio:6/5) and (min-width:700px){#bAjustes{right:auto;left:14px}}
+@media(max-width:349px){#menu .b{gap:9px}#menu .s{font-size:13.500px}#menu .cuatro{gap:6px}#menu .cuatro .s{padding:3px 4px}#menu .fj .j.chico{flex-basis:70px;font-size:14.500px}#menu #seguir:not(.chico){font-size:18px}#menu .fila .punto{width:14px;height:14px;top:-6px;right:0}#panel .bot{font-size:13px}#evo{font-size:13px!important}.gota{font-size:18px}}
 </style>
 <link rel="stylesheet" href="web.css">
 </head>
 <body>
 <canvas id="lienzo" class="full"></canvas><canvas id="rotulos" class="full"></canvas>
 <main id="menu" class="capa" hidden><div class="t"><h1>Zarvia</h1></div><div class="b" id="abajo">
-  <div class="sel"><button id="ant" aria-label="Planeta anterior"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><button id="tarjeta"><b id="pNom"></b><i id="pEst"></i><span id="pFra"></span></button><button id="sig" aria-label="Planeta siguiente"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button></div>
-  <div class="fj"><button class="j" id="jugar"></button><button id="bExp" aria-label="Modo experto"></button></div><button class="s" id="seguir">Seguir la batalla guardada</button>
+  <div class="sel"><button id="ant" aria-label="Planeta anterior"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><button id="tarjeta"><b id="pNom"></b><i id="pEst"></i><span id="pFra"></span><span class="vm">Ver los 102 mundos</span></button><button id="sig" aria-label="Planeta siguiente"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button></div>
+  <div class="fj"><button class="j" id="seguir" aria-label="Seguir la batalla guardada"></button><button class="j" id="jugar"></button><button id="bExp" aria-label="Modo experto"></button></div>
   <button class="s" id="bPase"></button>
-  <div class="fila"><button class="s" id="bMapa">102 mundos</button><button class="s" id="bPlantas">Mis plantas</button><button class="s" id="bMejoras">Tienda</button></div>
-  <div class="fila"><button class="s dos" id="bDia">Desafío del día</button><button class="s dos" id="bIA">Contra la IA</button><button class="s dos" id="bDos">Multijugador</button></div><button class="s" id="bNueva" hidden style="background:var(--sol);color:var(--tinta)">Instalar la versión nueva</button><div class="fila" style="align-items:center;grid-auto-flow:row;grid-template-columns:1.55fr 1.1fr .9fr"><button class="s li" id="bAyuda">Cómo se juega</button><button class="s li" id="bAjustes">Ajustes</button><small id="ver" style="font-weight:500;font-size:14px;text-align:center"></small></div></div></main>
+  <div class="fila cuatro"><button class="s dos" id="bModos">Modos</button><button class="s dos" id="bDos">Multijugador</button><button class="s" id="bPlantas">Plantas</button><button class="s" id="bMejoras">Tienda</button></div>
+  <button class="s" id="bNueva" hidden style="background:var(--sol);color:var(--tinta)">Instalar la versión nueva</button></div>
+  <button id="bAjustes" aria-label="Ajustes"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M10 2h4l.6 2.700 1.900.8L18.900 4l2.800 2.800-1.400 2.400.8 1.900 2.700.6v4l-2.700.6-.8 1.900 1.400 2.400-2.800 2.800-2.400-1.400-1.900.8-.6 2.700h-4l-.6-2.700-1.900-.8-2.400 1.400-2.800-2.800 1.400-2.400-.8-1.900-2.700-.6v-4l2.700-.6.8-1.900L2.300 6.800 5.100 4l2.400 1.500 1.900-.8zM12 9.500a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" transform="translate(.6 -.7) scale(.95)"/></svg></button></main>
 <main id="juego" class="capa" hidden><div><div id="arriba">
   <div class="gota" aria-label="Savia"><svg viewBox="0 0 24 28"><path d="M12 1c5 8 10 12 10 17a10 10 0 0 1-20 0C2 13 7 9 12 1z" fill="#FFC83D"/><path d="M7 18a5 5 0 0 0 4 5" stroke="#FFF2A8" stroke-width="2.500" fill="none" stroke-linecap="round"/></svg><span id="sav">0</span><small id="ren"></small></div>
   <button id="evo"><i></i><span id="evoT"></span></button><button class="red" id="vel" aria-label="Velocidad">x1</button><button class="red" id="pau" aria-label="Pausa"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="5" height="16" rx="2.500"/><rect x="14" y="4" width="5" height="16" rx="2.500"/></svg></button></div>
